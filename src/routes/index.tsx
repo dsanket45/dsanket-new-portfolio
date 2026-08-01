@@ -394,185 +394,126 @@ function Nav() {
 /* ---------- hero ---------- */
 
 function Hero() {
+  const line = [0.22, 1, 0.36, 1] as const;
   return (
     <section
       id="top"
-      className="relative isolate min-h-[92svh] w-full overflow-hidden bg-ink text-paper"
+      className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-ink text-paper"
     >
-      {/* --- background layers --- */}
+      {/* --- background --- */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <img
           src={heroWallpaper.url}
           alt=""
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full scale-105 object-cover object-center"
           fetchPriority="high"
           decoding="async"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/78 via-ink/40 to-ink/15" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-paper/8" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/92 via-ink/62 to-ink/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/55" />
 
-        {/* animated aurora blobs */}
         <motion.div
-          aria-hidden
-          className="absolute -top-32 -left-24 h-[520px] w-[520px] rounded-full bg-ember/25 blur-[140px]"
-          animate={{ x: [0, 60, -20, 0], y: [0, 40, -30, 0], scale: [1, 1.1, 0.95, 1] }}
-          transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-40 -left-32 h-[560px] w-[560px] rounded-full bg-ember/22 blur-[150px]"
+          animate={{ x: [0, 60, -20, 0], y: [0, 40, -30, 0] }}
+          transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
-          aria-hidden
-          className="absolute top-1/3 -right-32 h-[560px] w-[560px] rounded-full bg-cobalt/25 blur-[160px]"
-          animate={{ x: [0, -70, 30, 0], y: [0, -40, 40, 0], scale: [1, 1.15, 0.9, 1] }}
-          transition={{ duration: 32, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          aria-hidden
-          className="absolute bottom-[-140px] left-1/3 h-[420px] w-[420px] rounded-full bg-clay/20 blur-[130px]"
-          animate={{ x: [0, 50, -50, 0], y: [0, -30, 20, 0], scale: [1, 1.08, 0.98, 1] }}
-          transition={{ duration: 28, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute bottom-[-180px] right-[-120px] h-[600px] w-[600px] rounded-full bg-cobalt/20 blur-[170px]"
+          animate={{ x: [0, -60, 30, 0], y: [0, -40, 30, 0] }}
+          transition={{ duration: 36, repeat: Infinity, ease: "easeInOut" }}
         />
 
-        {/* grain */}
         <div
-          className="absolute inset-0 opacity-[0.14] mix-blend-overlay"
+          className="absolute inset-0 opacity-[0.12] mix-blend-overlay"
           style={{
             backgroundImage:
               "radial-gradient(circle at 1px 1px, rgba(255,240,220,0.35) 1px, transparent 0)",
             backgroundSize: "3px 3px",
           }}
         />
-        {/* vignette */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_44%,rgba(0,0,0,0.55))]" />
       </div>
 
-      {/* faint editorial grid */}
+      {/* editorial grid lines */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.05]"
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.6) 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
-          maskImage: "radial-gradient(ellipse at center, black 40%, transparent 82%)",
+            "linear-gradient(to right, rgba(255,255,255,0.7) 1px, transparent 1px)",
+          backgroundSize: "12.5% 100%",
+          maskImage: "linear-gradient(to bottom, transparent, black 30%, black 70%, transparent)",
         }}
       />
 
-      {/* floating decorative icon chips */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute right-[8%] top-[22%] hidden lg:block"
-        animate={{ y: [0, -14, 0], rotate: [0, 6, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <div className="flex items-center gap-2 rounded-full border border-paper/20 bg-paper/8 px-4 py-2 text-paper/85 backdrop-blur-sm">
-          <Code2 className="h-4 w-4 text-ember-soft" />
-          <span className="font-mono-label">clean code</span>
-        </div>
-      </motion.div>
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute right-[14%] top-[42%] hidden lg:block"
-        animate={{ y: [0, 12, 0], rotate: [0, -5, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-      >
-        <div className="flex items-center gap-2 rounded-full border border-ember/40 bg-ember/15 px-4 py-2 text-ember-soft backdrop-blur-sm">
-          <Palette className="h-4 w-4" />
-          <span className="font-mono-label">designer&apos;s eye</span>
-        </div>
-      </motion.div>
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute right-[6%] top-[62%] hidden lg:block"
-        animate={{ y: [0, -10, 0], rotate: [0, 4, 0] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-      >
-        <div className="flex items-center gap-2 rounded-full border border-paper/20 bg-paper/8 px-4 py-2 text-paper/85 backdrop-blur-sm">
-          <Rocket className="h-4 w-4 text-ember-soft" />
-          <span className="font-mono-label">ships fast</span>
-        </div>
-      </motion.div>
-
-      {/* twinkling stars */}
-      {[
-        { x: "12%", y: "18%", d: 0 },
-        { x: "38%", y: "12%", d: 0.6 },
-        { x: "72%", y: "24%", d: 1.2 },
-        { x: "22%", y: "62%", d: 0.3 },
-        { x: "58%", y: "72%", d: 0.9 },
-      ].map((s, i) => (
-        <motion.div
-          key={i}
-          aria-hidden
-          className="pointer-events-none absolute"
-          style={{ left: s.x, top: s.y }}
-          animate={{ opacity: [0.15, 0.85, 0.15], scale: [0.8, 1.15, 0.8] }}
-          transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut", delay: s.d }}
-        >
-          <Star className="h-3 w-3 fill-ember-soft/70 text-ember-soft/70" />
-        </motion.div>
-      ))}
-
       {/* --- content --- */}
-      <div className="relative z-10 mx-auto flex min-h-[92svh] max-w-[1520px] flex-col justify-center px-6 pb-24 pt-20 sm:pt-24 lg:px-14">
-        <div className="max-w-6xl">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1520px] flex-1 grid-cols-1 items-center gap-12 px-6 pb-16 pt-28 sm:pt-32 lg:grid-cols-12 lg:gap-10 lg:px-14 lg:pb-20">
+        {/* left */}
+        <div className="lg:col-span-7 xl:col-span-7">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="mb-6 flex flex-wrap items-center gap-3 font-mono-label text-paper/78 sm:mb-8"
+            transition={{ duration: 0.6 }}
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-paper/18 bg-paper/[0.07] px-4 py-2 font-mono-label text-paper/80 backdrop-blur-md"
           >
-            <span className="h-px w-10 bg-ember" />
             <Sparkles className="h-3.5 w-3.5 text-ember" />
-            <span>Full-stack Engineer · UI craft · Bengaluru</span>
+            Full-stack Engineer
+            <span className="h-3 w-px bg-paper/25" />
+            Bengaluru, IN
           </motion.div>
 
-          <h1 className="font-display text-[clamp(3.25rem,11vw,9.2rem)] leading-[0.9] text-paper drop-shadow-[0_18px_50px_rgba(0,0,0,0.4)]">
-            <motion.span
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="block"
-            >
-              Fast <em className="italic text-ember-soft">software.</em>
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
-              className="block"
-            >
-              Sharp <em className="italic text-ember-soft">interfaces.</em>
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
-              className="block"
-            >
-              Built <span className="relative inline-block">to ship.
+          <h1 className="font-display text-[clamp(2.9rem,7.2vw,6.4rem)] leading-[0.92] tracking-[-0.01em] text-paper">
+            {[
+              <>Fast <em className="italic text-ember-soft">software.</em></>,
+              <>Sharp <em className="italic text-ember-soft">interfaces.</em></>,
+            ].map((l, i) => (
+              <span key={i} className="block overflow-hidden">
                 <motion.span
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 1.1 }}
-                  style={{ transformOrigin: "left" }}
-                  className="absolute -bottom-1 left-0 h-[3px] w-full bg-ember"
-                />
+                  initial={{ y: "110%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 1, ease: line, delay: i * 0.1 }}
+                  className="block"
+                >
+                  {l}
+                </motion.span>
               </span>
-            </motion.span>
+            ))}
+            <span className="block overflow-hidden">
+              <motion.span
+                initial={{ y: "110%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1, ease: line, delay: 0.2 }}
+                className="block"
+              >
+                Built{" "}
+                <span className="relative inline-block">
+                  to ship.
+                  <motion.span
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 0.9, ease: line, delay: 1.1 }}
+                    style={{ transformOrigin: "left" }}
+                    className="absolute -bottom-0.5 left-0 h-[3px] w-full bg-ember"
+                  />
+                </span>
+              </motion.span>
+            </span>
           </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.5 }}
-            className="mt-7 max-w-2xl text-base leading-relaxed text-paper/85 sm:text-xl"
+            transition={{ duration: 0.7, delay: 0.5 }}
+            className="mt-7 max-w-xl text-base leading-relaxed text-paper/80 sm:text-lg"
           >
-            I&apos;m Sanket — I turn product ideas into clean, performant web experiences with React, Spring Boot, and a designer&apos;s eye for the details users feel.
+            I&apos;m Sanket — turning product ideas into clean, performant web
+            experiences with React, Spring Boot and a designer&apos;s eye for
+            the details users feel.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.62 }}
+            transition={{ duration: 0.65, delay: 0.62 }}
             className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4"
           >
             <a
@@ -586,7 +527,7 @@ function Hero() {
             </a>
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2 rounded-full border border-paper/25 bg-paper/8 px-5 py-3.5 text-sm text-paper backdrop-blur-sm transition-colors hover:border-paper/70 hover:bg-paper/14"
+              className="inline-flex items-center gap-2.5 rounded-full border border-paper/25 bg-paper/[0.06] px-5 py-3.5 text-sm text-paper backdrop-blur-md transition-colors hover:border-paper/70 hover:bg-paper/14"
             >
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-moss opacity-75" />
@@ -595,42 +536,77 @@ function Hero() {
               Available Q3 · 2026
             </a>
           </motion.div>
-
-          {/* mini stat strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="mt-12 grid max-w-2xl grid-cols-3 gap-4 border-t border-paper/15 pt-6 sm:mt-14 sm:gap-8"
-          >
-            {[
-              { icon: Zap, k: "40+", l: "shipped" },
-              { icon: Coffee, k: "5y", l: "building" },
-              { icon: Compass, k: "1:1", l: "design ↔ code" },
-            ].map((s) => (
-              <div key={s.l} className="flex items-center gap-3">
-                <span className="grid h-9 w-9 place-items-center rounded-full border border-paper/20 bg-paper/8 text-ember-soft">
-                  <s.icon className="h-4 w-4" />
-                </span>
-                <div>
-                  <p className="font-display text-2xl leading-none text-paper">{s.k}</p>
-                  <p className="font-mono-label mt-1 text-paper/60">{s.l}</p>
-                </div>
-              </div>
-            ))}
-          </motion.div>
         </div>
+
+        {/* right — glass panel */}
+        <motion.div
+          initial={{ opacity: 0, y: 26 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: line, delay: 0.45 }}
+          className="lg:col-span-5 xl:col-span-4 xl:col-start-9"
+        >
+          <div className="relative overflow-hidden rounded-[28px] border border-paper/15 bg-paper/[0.06] p-6 backdrop-blur-xl sm:p-7">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-ember/25 blur-3xl"
+            />
+            <div className="flex items-center justify-between font-mono-label text-paper/60">
+              <span>currently</span>
+              <span className="flex items-center gap-1.5 text-moss">
+                <span className="h-1.5 w-1.5 rounded-full bg-moss" /> open to work
+              </span>
+            </div>
+
+            <p className="mt-5 font-display text-2xl leading-snug text-paper sm:text-[1.7rem]">
+              Building products where{" "}
+              <em className="italic text-ember-soft">design</em> and{" "}
+              <em className="italic text-ember-soft">engineering</em> meet.
+            </p>
+
+            <div className="mt-7 grid grid-cols-3 gap-3 border-t border-paper/12 pt-6">
+              {[
+                { icon: Zap, k: "40+", l: "shipped" },
+                { icon: Coffee, k: "5y", l: "building" },
+                { icon: Compass, k: "1:1", l: "design ↔ code" },
+              ].map((s) => (
+                <div key={s.l}>
+                  <s.icon className="h-4 w-4 text-ember-soft" />
+                  <p className="mt-2 font-display text-2xl leading-none text-paper">{s.k}</p>
+                  <p className="font-mono-label mt-1 text-paper/55">{s.l}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-7 flex flex-wrap gap-2 border-t border-paper/12 pt-6">
+              {[
+                { icon: Code2, t: "React" },
+                { icon: Rocket, t: "Spring Boot" },
+                { icon: Palette, t: "Figma" },
+                { icon: Star, t: "TypeScript" },
+              ].map((c) => (
+                <span
+                  key={c.t}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.05] px-3 py-1.5 font-mono-label text-paper/75 transition-colors hover:border-ember/50 hover:text-paper"
+                >
+                  <c.icon className="h-3 w-3 text-ember-soft" />
+                  {c.t}
+                </span>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
 
+      {/* bottom bar */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, delay: 0.9 }}
-        className="absolute inset-x-0 bottom-0 z-10 hidden sm:block"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.7, delay: 0.9 }}
+        className="relative z-10 w-full"
       >
         <div className="mx-6 h-px bg-paper/15 lg:mx-14" />
         <div className="mx-auto flex max-w-[1520px] flex-wrap items-center justify-between gap-4 px-6 py-5 lg:px-14">
-          <p className="font-mono-label text-paper/70">
+          <p className="font-mono-label text-paper/65">
             Crafting web experiences where code meets composition
           </p>
           <div className="flex items-center gap-5 text-paper/70">
