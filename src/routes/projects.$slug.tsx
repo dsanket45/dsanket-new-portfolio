@@ -18,7 +18,12 @@ export const Route = createFileRoute("/projects/$slug")({
           { name: "description", content: loaderData.project.blurb },
           { property: "og:title", content: `${loaderData.project.title} — D Sanket` },
           { property: "og:description", content: loaderData.project.blurb },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary_large_image" },
+          { name: "twitter:title", content: `${loaderData.project.title} — D Sanket` },
+          { name: "twitter:description", content: loaderData.project.blurb },
           { property: "og:image", content: loaderData.project.cover },
+          { name: "twitter:image", content: loaderData.project.cover },
         ]
       : [],
   }),

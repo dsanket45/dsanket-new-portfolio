@@ -65,7 +65,10 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:title", content: "D Sanket — Full-Stack Engineer" },
       { property: "og:description", content: "Portfolio of D Sanket — React, Spring Boot, design-led engineering from Bengaluru." },
-      { property: "og:image", content: mainPhoto.url },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "D Sanket — Full-Stack Engineer" },
+      { name: "twitter:description", content: "Portfolio of D Sanket — React, Spring Boot, design-led engineering from Bengaluru." },
     ],
   }),
   component: Portfolio,
@@ -464,7 +467,7 @@ function Hero() {
           <h1 className="font-display text-[clamp(2.9rem,7.2vw,6.4rem)] leading-[0.92] tracking-[-0.01em] text-paper">
             {[
               <>Fast <em className="italic text-ember-soft">software.</em></>,
-              <>Sharp <em className="italic text-ember-soft">interfaces.</em></>,
+              <>Sharp <em className="hero-note">interfaces.</em></>,
             ].map((l, i) => (
               <span key={i} className="block overflow-hidden">
                 <motion.span
